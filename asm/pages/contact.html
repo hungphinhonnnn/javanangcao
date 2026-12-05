@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Liên hệ TechZone để được tư vấn sản phẩm công nghệ và đăng ký tài khoản thành viên.">
+  <title>Liên hệ & Đăng ký | TechZone</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="contact">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Miễn phí giao hàng cho đơn từ 1.000.000₫</span>
+      <span>Hotline: <strong>1900 1234</strong> | Hỗ trợ 8:00 - 22:00 mỗi ngày</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="logo" href="../index.html" aria-label="TechZone trang chủ"><span class="logo-mark">T</span><span class="logo-text">TECH<span>ZONE</span></span></a>
+      <form class="search-box" id="headerSearchForm" autocomplete="off">
+        <input type="search" id="headerSearch" placeholder="Tìm điện thoại, laptop, phụ kiện..." aria-label="Tìm kiếm sản phẩm">
+        <button type="submit" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="search-suggestions hidden" id="searchSuggestions"></div>
+      </form>
+      <nav class="main-nav" id="mainNav" aria-label="Menu chính">
+        <a href="../index.html">Trang chủ</a><a href="products.html">Danh mục</a>
+        <a href="products.html?group=hot">Hàng hot</a><a href="products.html?group=sale">Khuyến mãi</a>
+        <a class="active" href="contact.html">Liên hệ</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="header-action" data-auth-open>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="action-label" data-auth-label>Đăng nhập</span>
+        </button>
+        <button type="button" class="header-action cart-action" id="cartBtn" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="mini-cart hidden" id="miniCart">
+          <div class="mini-cart-head"><strong>Giỏ hàng của bạn</strong><button type="button" class="text-btn" data-close-mini-cart aria-label="Đóng giỏ hàng">×</button></div>
+          <div id="miniCartItems"></div>
+          <div class="mini-cart-foot" id="miniCartFoot"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container breadcrumb"><a href="../index.html">Trang chủ</a><span>/</span><span>Liên hệ</span></div>
+
+    <section class="section container">
+      <div class="section-heading"><div><span class="eyebrow">CHÚNG TÔI Ở ĐÂY</span><h1>Liên hệ & Đăng ký thành viên</h1><p>Để lại thông tin, chúng tôi sẽ phản hồi trong vòng 24 giờ.</p></div></div>
+
+      <div class="contact-layout">
+        <div class="contact-info">
+          <h2>Thông tin liên hệ</h2>
+          <div class="info-item"><strong>Địa chỉ cửa hàng</strong><p>123 Nguyễn Văn Linh, Phường Tân Phú, Quận 7, TP.HCM</p></div>
+          <div class="info-item"><strong>Hotline hỗ trợ</strong><p>1900 1234 (8:00 - 22:00 mỗi ngày)</p></div>
+          <div class="info-item"><strong>Email</strong><p>support@techzone.vn</p></div>
+          <div class="info-item"><strong>Giờ mở cửa</strong><p>Thứ Hai - Chủ Nhật, 08:00 - 22:00</p></div>
+          <div class="map-placeholder">
+            <span class="map-pin">TechZone</span>
+            <p>Bản đồ minh họa vị trí cửa hàng</p>
+          </div>
+        </div>
+
+        <!-- Form liên hệ: kiểm tra rỗng, email, số điện thoại -->
+        <form class="contact-form" id="contactForm" data-validate-form="contact" novalidate>
+          <h2>Gửi yêu cầu cho chúng tôi</h2>
+          <div class="form-group">
+            <label for="ctName">Họ và tên</label>
+            <input type="text" id="ctName" name="name" data-label="Họ và tên" data-validate="required minlen:2" placeholder="Nguyễn Văn A">
+            <small class="field-error" data-error-for="name"></small>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ctEmail">Email</label>
+              <input type="email" id="ctEmail" name="email" data-label="Email" data-validate="required email" placeholder="ban@email.com">
+              <small class="field-error" data-error-for="email"></small>
+            </div>
+            <div class="form-group">
+              <label for="ctPhone">Số điện thoại</label>
+              <input type="tel" id="ctPhone" name="phone" data-label="Số điện thoại" data-validate="required phone" placeholder="09xxxxxxxx">
+              <small class="field-error" data-error-for="phone"></small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ctSubject">Chủ đề</label>
+            <select id="ctSubject" name="subject" data-label="Chủ đề" data-validate="required">
+              <option value="">-- Chọn chủ đề --</option>
+              <option value="tu-van">Tư vấn sản phẩm</option>
+              <option value="bao-hanh">Bảo hành & sửa chữa</option>
+              <option value="don-hang">Vấn đề đơn hàng</option>
+              <option value="khac">Khác</option>
+            </select>
+            <small class="field-error" data-error-for="subject"></small>
+          </div>
+          <div class="form-group">
+            <label for="ctMessage">Nội dung</label>
+            <textarea id="ctMessage" name="message" rows="5" data-label="Nội dung" data-validate="required minlen:10" placeholder="Hãy mô tả chi tiết yêu cầu của bạn (tối thiểu 10 ký tự)..."></textarea>
+            <small class="field-error" data-error-for="message"></small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Gửi liên hệ</button>
+          <div class="form-message hidden" data-form-message></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Đăng ký tài khoản: dữ liệu lưu ở LocalStorage, dùng được ở modal đăng nhập -->
+    <section class="section container register-section">
+      <div class="register-card">
+        <div class="register-intro">
+          <span class="eyebrow">THÀNH VIÊN TECHZONE</span>
+          <h2>Đăng ký nhận ưu đãi riêng</h2>
+          <p>Tạo tài khoản để theo dõi đơn hàng, lưu giỏ hàng và nhận mã giảm giá thành viên.</p>
+          <ul>
+            <li>Giảm 5% cho đơn hàng đầu tiên</li>
+            <li>Cập nhật flash sale sớm hơn</li>
+            <li>Quản lý thông tin cá nhân dễ dàng</li>
+          </ul>
+        </div>
+        <form class="register-form" id="registerPageForm" data-validate-form="register-page" novalidate>
+          <h3>Tạo tài khoản mới</h3>
+          <div class="form-group">
+            <label for="rgNamePage">Họ và tên</label>
+            <input type="text" id="rgNamePage" name="name" data-label="Họ và tên" data-validate="required minlen:2" placeholder="Nguyễn Văn A">
+            <small class="field-error" data-error-for="name"></small>
+          </div>
+          <div class="form-group">
+            <label for="rgEmailPage">Email</label>
+            <input type="email" id="rgEmailPage" name="email" data-label="Email" data-validate="required email" placeholder="ban@email.com">
+            <small class="field-error" data-error-for="email"></small>
+          </div>
+          <div class="form-group">
+            <label for="rgPhonePage">Số điện thoại</label>
+            <input type="tel" id="rgPhonePage" name="phone" data-label="Số điện thoại" data-validate="required phone" placeholder="09xxxxxxxx">
+            <small class="field-error" data-error-for="phone"></small>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rgUserPage">Tên đăng nhập</label>
+              <input type="text" id="rgUserPage" name="username" data-label="Tên đăng nhập" data-validate="required minlen:3" placeholder="nguyenvana">
+              <small class="field-error" data-error-for="username"></small>
+            </div>
+            <div class="form-group">
+              <label for="rgPassPage">Mật khẩu</label>
+              <input type="password" id="rgPassPage" name="password" data-label="Mật khẩu" data-validate="required minlen:6" placeholder="Ít nhất 6 ký tự">
+              <small class="field-error" data-error-for="password"></small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="rgConfirmPage">Xác nhận mật khẩu</label>
+            <input type="password" id="rgConfirmPage" name="confirm" data-label="Xác nhận mật khẩu" data-validate="required match:password" placeholder="Nhập lại mật khẩu">
+            <small class="field-error" data-error-for="confirm"></small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Đăng ký thành viên</button>
+          <div class="form-message hidden" data-form-message></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a class="logo footer-logo" href="../index.html"><span class="logo-mark">T</span><span class="logo-text">TECH<span>ZONE</span></span></a>
+        <p>TechZone mang đến những sản phẩm công nghệ chính hãng với giá tốt nhất và dịch vụ chăm sóc khách hàng chu đáo.</p>
+        <div class="socials"><a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">FB</a><a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a><a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a></div>
+      </div>
+      <div class="footer-col"><h3>Danh mục</h3><a href="products.html?category=dien-thoai">Điện thoại</a><a href="products.html?category=laptop">Laptop</a><a href="products.html?category=tai-nghe">Tai nghe</a><a href="products.html?category=phu-kien">Phụ kiện</a></div>
+      <div class="footer-col"><h3>Hỗ trợ</h3><a href="contact.html">Liên hệ chúng tôi</a><a href="contact.html">Chính sách bảo hành</a><a href="contact.html">Hướng dẫn đặt hàng</a><a href="cart.html">Giỏ hàng</a></div>
+      <div class="footer-col"><h3>Liên hệ</h3><p>Địa chỉ: 123 Nguyễn Văn Linh, Quận 7, TP.HCM</p><p>Điện thoại: 1900 1234</p><p>Email: support@techzone.vn</p><p>&copy; <span data-year></span> TechZone. Bản quyền thuộc về TechZone.</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js" defer></script>
+  <script src="../js/cart.js" defer></script>
+  <script src="../js/products.js" defer></script>
+  <script src="../js/slider.js" defer></script>
+  <script src="../js/countdown.js" defer></script>
+  <script src="../js/validation.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

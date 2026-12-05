@@ -1,535 +1,201 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartWatch Pro X - Đồng hồ thông minh</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #f8fafc;
-    color: #1e293b;
-}
-
-/* HEADER */
-header {
-    background: white;
-    padding: 20px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 10px #ddd;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #2563eb;
-}
-
-nav a {
-    text-decoration: none;
-    color: #334155;
-    margin-left: 25px;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #2563eb;
-}
-
-.menu-btn {
-    display: none;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-/* HERO */
-.hero {
-    padding: 80px 8%;
-    display: flex;
-    align-items: center;
-    gap: 50px;
-    background: linear-gradient(120deg, #eff6ff, #dbeafe);
-}
-
-.hero-content {
-    flex: 1;
-}
-
-.hero-content h1 {
-    font-size: 48px;
-    margin-bottom: 20px;
-    line-height: 1.2;
-}
-
-.hero-content h1 span {
-    color: #2563eb;
-}
-
-.hero-content p {
-    font-size: 18px;
-    line-height: 1.7;
-    margin-bottom: 30px;
-    color: #475569;
-}
-
-.hero img {
-    width: 42%;
-    max-width: 450px;
-    border-radius: 25px;
-    object-fit: cover;
-    box-shadow: 0 15px 35px #94a3b8;
-}
-
-.btn {
-    display: inline-block;
-    background: #2563eb;
-    color: white;
-    padding: 15px 30px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-    border: none;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: #1d4ed8;
-    transform: translateY(-3px);
-}
-
-/* GENERAL SECTION */
-section {
-    padding: 70px 8%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.section-title h2 {
-    font-size: 34px;
-    margin-bottom: 12px;
-}
-
-.section-title p {
-    color: #64748b;
-}
-
-/* FEATURES */
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.feature-card {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 5px 20px #e2e8f0;
-    transition: 0.3s;
-}
-
-.feature-card:hover {
-    transform: translateY(-8px);
-}
-
-.feature-card .icon {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-.feature-card h3 {
-    margin-bottom: 12px;
-}
-
-.feature-card p {
-    color: #64748b;
-    line-height: 1.6;
-}
-
-/* PRODUCT */
-.product {
-    background: #eff6ff;
-    display: flex;
-    align-items: center;
-    gap: 50px;
-}
-
-.product img {
-    width: 40%;
-    max-width: 400px;
-    border-radius: 20px;
-}
-
-.product-info {
-    flex: 1;
-}
-
-.product-info h2 {
-    font-size: 35px;
-    margin-bottom: 20px;
-}
-
-.price {
-    color: #dc2626;
-    font-size: 32px;
-    font-weight: bold;
-    margin: 20px 0;
-}
-
-.old-price {
-    color: #94a3b8;
-    text-decoration: line-through;
-    font-size: 18px;
-}
-
-/* TESTIMONIAL */
-.testimonials {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.review {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 5px 15px #e2e8f0;
-}
-
-.review p {
-    line-height: 1.7;
-    color: #475569;
-    margin-bottom: 15px;
-}
-
-.stars {
-    color: #f59e0b;
-    margin-bottom: 12px;
-}
-
-/* CONTACT */
-.contact {
-    background: #1e40af;
-    color: white;
-    text-align: center;
-}
-
-.contact h2 {
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.contact p {
-    margin-bottom: 25px;
-}
-
-.contact form {
-    max-width: 500px;
-    margin: auto;
-}
-
-.contact input {
-    width: 100%;
-    padding: 15px;
-    margin-bottom: 15px;
-    border: none;
-    border-radius: 7px;
-    font-size: 16px;
-}
-
-.contact button {
-    background: #f59e0b;
-    color: #1e293b;
-    width: 100%;
-}
-
-.contact button:hover {
-    background: #fbbf24;
-}
-
-/* FOOTER */
-footer {
-    background: #0f172a;
-    color: white;
-    text-align: center;
-    padding: 25px;
-}
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    header {
-        flex-wrap: wrap;
-    }
-
-    nav {
-        display: none;
-        width: 100%;
-        padding-top: 20px;
-    }
-
-    nav.active {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav a {
-        margin: 0;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .hero, .product {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .hero-content h1 {
-        font-size: 35px;
-    }
-
-    .hero img, .product img {
-        width: 100%;
-    }
-
-    .features, .testimonials {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechZone - website bán điện thoại, laptop và phụ kiện công nghệ chính hãng, giao hàng nhanh toàn quốc.">
+  <title>TechZone | Đồ công nghệ chính hãng</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
-
-<body>
-
-<!-- HEADER -->
-<header>
-    <div class="logo">SmartWatch</div>
-
-    <div class="menu-btn" onclick="toggleMenu()">☰</div>
-
-    <nav id="menu">
-        <a href="#home">Trang chủ</a>
-        <a href="#features">Tính năng</a>
-        <a href="#product">Sản phẩm</a>
-        <a href="#reviews">Đánh giá</a>
-        <a href="#contact">Liên hệ</a>
-    </nav>
-</header>
-
-<!-- HERO -->
-<div class="hero" id="home">
-
-    <div class="hero-content">
-        <h1>Khám phá công nghệ<br>
-        <span>SmartWatch Pro X</span></h1>
-
-        <p>
-            Đồng hồ thông minh thế hệ mới.
-            Theo dõi sức khỏe, quản lý thời gian,
-            kết nối cuộc sống và nâng cao phong cách
-            của bạn mỗi ngày.
-        </p>
-
-        <a href="#product" class="btn">Khám phá ngay</a>
+<body data-page="home">
+  <!-- Thanh thông báo phía trên -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Miễn phí giao hàng cho đơn từ 1.000.000₫</span>
+      <span>Hotline: <strong>1900 1234</strong> | Hỗ trợ 8:00 - 22:00 mỗi ngày</span>
     </div>
+  </div>
 
-    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"
-         alt="Đồng hồ thông minh">
-</div>
+  <!-- Header dùng chung cho toàn bộ website -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="logo" href="index.html" aria-label="TechZone trang chủ">
+        <span class="logo-mark">T</span>
+        <span class="logo-text">TECH<span>ZONE</span></span>
+      </a>
 
-<!-- FEATURES -->
-<section id="features">
+      <!-- Tìm kiếm sản phẩm: submit sang trang danh mục, gợi ý hiển thị bằng JS -->
+      <form class="search-box" id="headerSearchForm" autocomplete="off">
+        <input type="search" id="headerSearch" placeholder="Tìm điện thoại, laptop, phụ kiện..." aria-label="Tìm kiếm sản phẩm">
+        <button type="submit" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="search-suggestions hidden" id="searchSuggestions"></div>
+      </form>
 
-    <div class="section-title">
-        <h2>Tính năng nổi bật</h2>
-        <p>Công nghệ hiện đại trong tầm tay bạn</p>
-    </div>
+      <nav class="main-nav" id="mainNav" aria-label="Menu chính">
+        <a class="active" href="index.html">Trang chủ</a>
+        <a href="pages/products.html">Danh mục</a>
+        <a href="pages/products.html?group=hot">Hàng hot</a>
+        <a href="pages/products.html?group=sale">Khuyến mãi</a>
+        <a href="pages/contact.html">Liên hệ</a>
+      </nav>
 
-    <div class="features">
-
-        <div class="feature-card">
-            <div class="icon">❤️</div>
-            <h3>Theo dõi sức khỏe</h3>
-            <p>
-                Theo dõi nhịp tim, giấc ngủ
-                và các hoạt động thể thao hằng ngày.
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <div class="icon">📱</div>
-            <h3>Kết nối thông minh</h3>
-            <p>
-                Nhận thông báo cuộc gọi,
-                tin nhắn và ứng dụng ngay trên đồng hồ.
-            </p>
-        </div>
-
-        <div class="feature-card">
-            <div class="icon">🔋</div>
-            <h3>Pin bền bỉ</h3>
-            <p>
-                Thiết kế tiết kiệm năng lượng,
-                đáp ứng nhu cầu sử dụng hằng ngày.
-            </p>
-        </div>
-
-    </div>
-</section>
-
-<!-- PRODUCT -->
-<section class="product" id="product">
-
-    <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=800"
-         alt="SmartWatch Pro X">
-
-    <div class="product-info">
-        <h2>SmartWatch Pro X</h2>
-
-        <p>
-            Thiết kế sang trọng, màn hình sắc nét,
-            giao diện thân thiện và nhiều tính năng
-            hữu ích cho cuộc sống hiện đại.
-        </p>
-
-        <div class="price">
-            1.990.000đ
-            <span class="old-price">2.990.000đ</span>
-        </div>
-
-        <p>🎁 Ưu đãi giảm giá 30% trong chương trình ra mắt.</p>
-
-        <br>
-
-        <a href="#contact" class="btn">Đặt hàng ngay</a>
-    </div>
-
-</section>
-
-<!-- REVIEWS -->
-<section id="reviews">
-
-    <div class="section-title">
-        <h2>Khách hàng nói gì?</h2>
-        <p>Trải nghiệm của khách hàng với sản phẩm</p>
-    </div>
-
-    <div class="testimonials">
-
-        <div class="review">
-            <div class="stars">★★★★★</div>
-            <p>
-                "Thiết kế rất đẹp, dễ sử dụng.
-                Tôi đặc biệt thích tính năng theo dõi sức khỏe."
-            </p>
-            <b>Nguyễn Minh Anh</b>
-        </div>
-
-        <div class="review">
-            <div class="stars">★★★★★</div>
-            <p>
-                "Sản phẩm có nhiều tính năng hữu ích,
-                mức giá hợp lý và giao diện đẹp."
-            </p>
-            <b>Trần Hoàng Nam</b>
-        </div>
-
-        <div class="review">
-            <div class="stars">★★★★★</div>
-            <p>
-                "Tôi sử dụng mỗi ngày khi tập thể thao.
-                Đây là sản phẩm rất đáng trải nghiệm."
-            </p>
-            <b>Lê Thu Hà</b>
-        </div>
-
-    </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-
-    <h2>Đăng ký nhận tư vấn</h2>
-
-    <p>
-        Để lại thông tin, chúng tôi sẽ liên hệ với bạn.
-    </p>
-
-    <form onsubmit="submitForm(event)">
-
-        <input type="text" id="name"
-               placeholder="Họ và tên" required>
-
-        <input type="tel" id="phone"
-               placeholder="Số điện thoại" required>
-
-        <input type="email" id="email"
-               placeholder="Email của bạn" required>
-
-        <button type="submit" class="btn">
-            Gửi thông tin
+      <div class="header-actions">
+        <button type="button" class="header-action" id="loginBtn" data-auth-open>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="action-label" data-auth-label>Đăng nhập</span>
+        </button>
+        <button type="button" class="header-action cart-action" id="cartBtn" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
 
-    </form>
+        <!-- Giỏ hàng thu gọn, nội dung được render bằng cart.js -->
+        <div class="mini-cart hidden" id="miniCart">
+          <div class="mini-cart-head">
+            <strong>Giỏ hàng của bạn</strong>
+            <button type="button" class="text-btn" data-close-mini-cart aria-label="Đóng giỏ hàng">×</button>
+          </div>
+          <div id="miniCartItems"></div>
+          <div class="mini-cart-foot" id="miniCartFoot"></div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-</section>
+  <main>
+    <!-- Slider quảng cáo: toàn bộ điều khiển do slider.js tạo ra -->
+    <section class="hero" id="heroSlider" aria-label="Banner quảng cáo"></section>
 
-<!-- FOOTER -->
-<footer>
-    <p>© 2026 SmartWatch Pro X. All rights reserved.</p>
-    <p>Hotline: 0988 123 456 | Email: support@example.com</p>
-</footer>
+    <!-- Danh mục sản phẩm -->
+    <section class="section container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">MUA SẮM THEO NHU CẦU</span>
+          <h2>Danh mục sản phẩm</h2>
+        </div>
+        <a class="view-all" href="pages/products.html">Xem tất cả <span>→</span></a>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
 
-<script>
+    <!-- Flash sale kèm đồng hồ đếm ngược -->
+    <section class="section flash-sale">
+      <div class="container">
+        <div class="flash-head">
+          <div class="flash-title">
+            <span class="bolt">FLASH SALE</span>
+            <h2>Giá tốt trong hôm nay</h2>
+            <p>Số lượng giới hạn - nhanh tay kẻo lỡ!</p>
+          </div>
+          <div class="countdown" id="countdown" aria-label="Thời gian còn lại của flash sale">
+            <div class="count-box"><strong id="cdHours">00</strong><span>Giờ</span></div>
+            <span class="count-sep">:</span>
+            <div class="count-box"><strong id="cdMinutes">00</strong><span>Phút</span></div>
+            <span class="count-sep">:</span>
+            <div class="count-box"><strong id="cdSeconds">00</strong><span>Giây</span></div>
+          </div>
+        </div>
+        <div class="product-grid" id="flashSaleGrid"></div>
+      </div>
+    </section>
 
-// Hiển thị hoặc ẩn menu trên điện thoại
-function toggleMenu() {
-    document.getElementById("menu")
-        .classList.toggle("active");
-}
+    <!-- Sản phẩm mới -->
+    <section class="section container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">VỪA CẬP BẾN</span>
+          <h2>Sản phẩm mới</h2>
+        </div>
+        <a class="view-all" href="pages/products.html?group=new">Xem tất cả <span>→</span></a>
+      </div>
+      <div class="product-grid" id="newProducts"></div>
+    </section>
 
-// Xử lý form đăng ký
-function submitForm(event) {
-    event.preventDefault();
+    <!-- Sản phẩm hot -->
+    <section class="section container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">BÁN CHẠY NHẤT</span>
+          <h2>Sản phẩm hot</h2>
+        </div>
+        <a class="view-all" href="pages/products.html?group=hot">Xem tất cả <span>→</span></a>
+      </div>
+      <div class="product-grid" id="hotProducts"></div>
+    </section>
 
-    let name = document.getElementById("name").value;
-    let phone = document.getElementById("phone").value;
-    let email = document.getElementById("email").value;
+    <!-- Sản phẩm khuyến mãi -->
+    <section class="section container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">TIẾT KIỆM THÊM</span>
+          <h2>Sản phẩm khuyến mãi</h2>
+        </div>
+        <a class="view-all" href="pages/products.html?group=sale">Xem tất cả <span>→</span></a>
+      </div>
+      <div class="product-grid" id="saleProducts"></div>
+    </section>
 
-    alert(
-        "Đăng ký thành công!\n" +
-        "Họ tên: " + name +
-        "\nĐiện thoại: " + phone +
-        "\nEmail: " + email
-    );
+    <!-- Cam kết dịch vụ -->
+    <section class="section benefits">
+      <div class="container benefits-grid">
+        <div class="benefit"><span class="benefit-icon">01</span><div><strong>Hàng chính hãng</strong><p>Bảo hành đầy đủ, hóa đơn rõ ràng</p></div></div>
+        <div class="benefit"><span class="benefit-icon">02</span><div><strong>Giao hàng nhanh</strong><p>Nội thành 24h, toàn quốc 3-5 ngày</p></div></div>
+        <div class="benefit"><span class="benefit-icon">03</span><div><strong>Thanh toán linh hoạt</strong><p>COD, chuyển khoản, trả góp 0%</p></div></div>
+        <div class="benefit"><span class="benefit-icon">04</span><div><strong>Hỗ trợ tận tâm</strong><p>Tư vấn miễn phí trước và sau mua</p></div></div>
+      </div>
+    </section>
+  </main>
 
-    event.target.reset();
-}
+  <!-- Footer dùng chung -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a class="logo footer-logo" href="index.html"><span class="logo-mark">T</span><span class="logo-text">TECH<span>ZONE</span></span></a>
+        <p>TechZone mang đến những sản phẩm công nghệ chính hãng với giá tốt nhất và dịch vụ chăm sóc khách hàng chu đáo.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Danh mục</h3>
+        <a href="pages/products.html?category=dien-thoai">Điện thoại</a>
+        <a href="pages/products.html?category=laptop">Laptop</a>
+        <a href="pages/products.html?category=tai-nghe">Tai nghe</a>
+        <a href="pages/products.html?category=phu-kien">Phụ kiện</a>
+      </div>
+      <div class="footer-col">
+        <h3>Hỗ trợ</h3>
+        <a href="pages/contact.html">Liên hệ chúng tôi</a>
+        <a href="pages/contact.html">Chính sách bảo hành</a>
+        <a href="pages/contact.html">Hướng dẫn đặt hàng</a>
+        <a href="pages/cart.html">Giỏ hàng</a>
+      </div>
+      <div class="footer-col">
+        <h3>Liên hệ</h3>
+        <p>Địa chỉ: 123 Nguyễn Văn Linh, Quận 7, TP.HCM</p>
+        <p>Điện thoại: 1900 1234</p>
+        <p>Email: support@techzone.vn</p>
+        <p>&copy; <span data-year></span> TechZone. Bản quyền thuộc về TechZone.</p>
+      </div>
+    </div>
+  </footer>
 
-</script>
-
+  <!-- Script thuần, tải theo thứ tự: dữ liệu -> giỏ hàng -> sản phẩm -> bổ trợ -> khởi tạo -->
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/slider.js" defer></script>
+  <script src="js/countdown.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

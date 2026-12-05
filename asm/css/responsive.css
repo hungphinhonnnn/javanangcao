@@ -1,0 +1,117 @@
+/* ===== Responsive: tablet & mobile ===== */
+
+/* Màn hình laptop nhỏ */
+@media (max-width: 1100px) {
+  .header-main { gap: 14px; }
+  .main-nav { gap: 14px; }
+  .action-label { display: none; }
+  .search-box { max-width: 260px; }
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Chuyển sang menu dạng panel */
+@media (max-width: 900px) {
+  .header-main { position: relative; flex-wrap: wrap; padding: 10px 0; }
+  .menu-toggle { display: grid; place-items: center; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 110;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 4px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 0 0 12px 12px;
+    box-shadow: var(--shadow);
+  }
+  .main-nav.is-open { display: flex; }
+  .main-nav a { padding: 10px 12px; border-radius: 8px; }
+  .main-nav a:hover { background: #fff3ed; }
+  .search-box { flex: 1; max-width: none; }
+  .header-actions { margin-left: auto; }
+  .hero { height: 360px; }
+  .slide-content h2 { font-size: 34px; }
+  .cart-layout { grid-template-columns: 1fr; }
+  .cart-summary { position: static; }
+}
+
+/* Tablet dọc & điện thoại lớn */
+@media (max-width: 768px) {
+  .section { padding: 40px 0; }
+  .topbar-inner span:first-child { display: none; }
+  .topbar-inner { justify-content: center; font-size: 11px; }
+  .slide-content { max-width: 100%; }
+  .slide-content h2 { font-size: 30px; }
+  .slide-content p { font-size: 14px; }
+  .product-grid, .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+  .catalog-layout { grid-template-columns: 1fr; }
+  .filters { position: static; }
+  .catalog-head { align-items: flex-start; flex-direction: column; }
+  .contact-layout, .register-card { grid-template-columns: 1fr; }
+  .quick-view { grid-template-columns: 1fr; }
+  .quick-view img { height: 260px; }
+  .flash-head { flex-direction: column; align-items: flex-start; }
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .section-heading h2, .section-heading h1 { font-size: 24px; }
+}
+
+/* Điện thoại */
+@media (max-width: 560px) {
+  .container { width: min(100% - 24px, 1200px); }
+  .header-main { gap: 10px; }
+  .logo-text { font-size: 17px; }
+  .logo-mark { width: 32px; height: 32px; font-size: 17px; }
+  .search-box { order: 3; flex-basis: 100%; }
+  .search-box input { height: 38px; font-size: 13px; }
+  .header-actions { gap: 8px; }
+  .header-action svg { width: 20px; height: 20px; }
+  .mini-cart { width: calc(100vw - 24px); right: -4px; }
+  .hero { height: 330px; }
+  .slide-content h2 { font-size: 26px; }
+  .slide-content p { font-size: 13px; margin-bottom: 16px; }
+  .slider-btn { width: 36px; height: 36px; font-size: 20px; }
+  .slider-prev { left: 8px; }
+  .slider-next { right: 8px; }
+  .product-grid, .catalog-grid { gap: 12px; }
+  .product-media { height: 170px; }
+  .product-media > img { padding: 10px; }
+  .product-body { padding: 12px; }
+  .product-name { font-size: 13px; min-height: 36px; }
+  .product-price strong { font-size: 16px; }
+  .product-actions { grid-template-columns: 1fr; }
+  .product-hover-info { font-size: 11px; padding: 10px; }
+  .category-card img { height: 130px; }
+  .category-card-body { padding: 12px; }
+  .count-box { min-width: 52px; padding: 6px 4px; }
+  .count-box strong { font-size: 20px; }
+  .count-sep { line-height: 36px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .cart-item { grid-template-columns: 70px 1fr; gap: 10px; }
+  .cart-item img { width: 70px; height: 70px; }
+  .cart-item .qty-control, .cart-item .remove-btn { margin-left: 80px; }
+  .catalog-tools select { min-width: 150px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .toast-host { left: 12px; right: 12px; bottom: 12px; }
+  .toast { max-width: none; }
+  .modal-body { padding: 18px; }
+}
+
+/* Điện thoại nhỏ */
+@media (max-width: 400px) {
+  .product-grid, .catalog-grid { grid-template-columns: 1fr; }
+  .product-media { height: 220px; }
+  .product-actions { grid-template-columns: 1fr auto; }
+  .benefits-grid { grid-template-columns: 1fr; }
+  .slide-content h2 { font-size: 23px; }
+}

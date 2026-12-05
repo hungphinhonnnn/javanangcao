@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Giỏ hàng TechZone - kiểm tra sản phẩm, số lượng và tổng tiền trước khi đặt hàng.">
+  <title>Giỏ hàng | TechZone</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="cart">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Miễn phí giao hàng cho đơn từ 1.000.000₫</span>
+      <span>Hotline: <strong>1900 1234</strong> | Hỗ trợ 8:00 - 22:00 mỗi ngày</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="logo" href="../index.html" aria-label="TechZone trang chủ"><span class="logo-mark">T</span><span class="logo-text">TECH<span>ZONE</span></span></a>
+      <form class="search-box" id="headerSearchForm" autocomplete="off">
+        <input type="search" id="headerSearch" placeholder="Tìm điện thoại, laptop, phụ kiện..." aria-label="Tìm kiếm sản phẩm">
+        <button type="submit" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="search-suggestions hidden" id="searchSuggestions"></div>
+      </form>
+      <nav class="main-nav" id="mainNav" aria-label="Menu chính">
+        <a href="../index.html">Trang chủ</a><a href="products.html">Danh mục</a>
+        <a href="products.html?group=hot">Hàng hot</a><a href="products.html?group=sale">Khuyến mãi</a>
+        <a href="contact.html">Liên hệ</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="header-action" data-auth-open>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="action-label" data-auth-label>Đăng nhập</span>
+        </button>
+        <button type="button" class="header-action cart-action" id="cartBtn" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="mini-cart hidden" id="miniCart">
+          <div class="mini-cart-head"><strong>Giỏ hàng của bạn</strong><button type="button" class="text-btn" data-close-mini-cart aria-label="Đóng giỏ hàng">×</button></div>
+          <div id="miniCartItems"></div>
+          <div class="mini-cart-foot" id="miniCartFoot"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container breadcrumb"><a href="../index.html">Trang chủ</a><span>/</span><span>Giỏ hàng</span></div>
+
+    <section class="section container cart-page">
+      <div class="section-heading"><div><span class="eyebrow">ĐƠN HÀNG CỦA BẠN</span><h1>Giỏ hàng</h1></div><a class="view-all" href="products.html">Tiếp tục mua sắm <span>→</span></a></div>
+
+      <div class="cart-layout">
+        <div class="cart-main">
+          <div class="cart-list" id="cartItems"></div>
+          <div class="empty-state hidden" id="cartEmpty">
+            <h3>Giỏ hàng của bạn đang trống</h3>
+            <p>Hãy thêm sản phẩm vào giỏ hàng để tiếp tục đặt hàng.</p>
+            <a class="btn btn-primary" href="products.html">Xem sản phẩm</a>
+          </div>
+
+          <!-- Form thông tin nhận hàng, kiểm tra bằng validation.js -->
+          <form class="checkout-form" id="checkoutForm" data-validate-form="checkout" novalidate>
+            <h2>Thông tin nhận hàng</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="coName">Họ và tên</label>
+                <input type="text" id="coName" name="name" data-label="Họ và tên" data-validate="required" placeholder="Nguyễn Văn A">
+                <small class="field-error" data-error-for="name"></small>
+              </div>
+              <div class="form-group">
+                <label for="coPhone">Số điện thoại</label>
+                <input type="tel" id="coPhone" name="phone" data-label="Số điện thoại" data-validate="required phone" placeholder="09xxxxxxxx">
+                <small class="field-error" data-error-for="phone"></small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="coEmail">Email</label>
+              <input type="email" id="coEmail" name="email" data-label="Email" data-validate="required email" placeholder="ban@email.com">
+              <small class="field-error" data-error-for="email"></small>
+            </div>
+            <div class="form-group">
+              <label for="coAddress">Địa chỉ giao hàng</label>
+              <input type="text" id="coAddress" name="address" data-label="Địa chỉ giao hàng" data-validate="required minlen:10" placeholder="Số nhà, tên đường, quận/huyện, thành phố">
+              <small class="field-error" data-error-for="address"></small>
+            </div>
+            <div class="form-group">
+              <label for="coNote">Ghi chú (không bắt buộc)</label>
+              <textarea id="coNote" name="note" rows="3" placeholder="Ghi chú cho người giao hàng..."></textarea>
+            </div>
+            <div class="form-message hidden" data-form-message></div>
+          </form>
+        </div>
+
+        <aside class="cart-summary" id="cartSummary"></aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a class="logo footer-logo" href="../index.html"><span class="logo-mark">T</span><span class="logo-text">TECH<span>ZONE</span></span></a>
+        <p>TechZone mang đến những sản phẩm công nghệ chính hãng với giá tốt nhất và dịch vụ chăm sóc khách hàng chu đáo.</p>
+        <div class="socials"><a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">FB</a><a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a><a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a></div>
+      </div>
+      <div class="footer-col"><h3>Danh mục</h3><a href="products.html?category=dien-thoai">Điện thoại</a><a href="products.html?category=laptop">Laptop</a><a href="products.html?category=tai-nghe">Tai nghe</a><a href="products.html?category=phu-kien">Phụ kiện</a></div>
+      <div class="footer-col"><h3>Hỗ trợ</h3><a href="contact.html">Liên hệ chúng tôi</a><a href="contact.html">Chính sách bảo hành</a><a href="contact.html">Hướng dẫn đặt hàng</a><a href="cart.html">Giỏ hàng</a></div>
+      <div class="footer-col"><h3>Liên hệ</h3><p>Địa chỉ: 123 Nguyễn Văn Linh, Quận 7, TP.HCM</p><p>Điện thoại: 1900 1234</p><p>Email: support@techzone.vn</p><p>&copy; <span data-year></span> TechZone. Bản quyền thuộc về TechZone.</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js" defer></script>
+  <script src="../js/cart.js" defer></script>
+  <script src="../js/products.js" defer></script>
+  <script src="../js/slider.js" defer></script>
+  <script src="../js/countdown.js" defer></script>
+  <script src="../js/validation.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

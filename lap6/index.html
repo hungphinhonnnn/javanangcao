@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LAB 06 - DOM và BOM trong JavaScript: cửa sổ sinh viên, countdown, sản phẩm, giỏ hàng, template và mô hình OOP.">
+  <link rel="icon" href="data:,">
+  <title>LAB 06 | DOM &amp; BOM - Coffee Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== Header dùng chung ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Coffee Lab - về đầu trang">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path d="M6 11h16v8a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M22 13h2.5a3.5 3.5 0 0 1 0 7H22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M11 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Coffee Lab</strong>
+          <small>LAB 06 · DOM &amp; BOM</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng bài thực hành">
+        <a href="#bai1">Bài 1</a>
+        <a href="#bai2">Bài 2</a>
+        <a href="#bai3">Bài 3</a>
+        <a href="#bai4">Bài 4</a>
+        <a href="#bai5">Bài 5</a>
+        <a href="#bai6">Bài 6</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== Giới thiệu ===== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-badge">FPT Polytechnic · Lập trình cơ sở với JavaScript</span>
+          <h1>LAB 06<br><span>DOM, BOM &amp; Mô hình dữ liệu</span></h1>
+          <p>
+            Thực hành đầy đủ 6 bài: cửa sổ thông tin sinh viên, đồng hồ khuyến mãi,
+            hiển thị sản phẩm, giỏ hàng, render từ template và xây dựng class/model
+            cho cửa hàng cà phê.
+          </p>
+          <div class="hero-chips">
+            <span>window.open</span>
+            <span>setInterval</span>
+            <span>DOM API</span>
+            <span>Class / Model</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-cup" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="56" fill="rgba(255,255,255,.12)"/>
+              <path d="M28 42h48v28a20 20 0 0 1-20 20h-8a20 20 0 0 1-20-20V42Z" fill="#f7f1e8"/>
+              <path d="M76 48h8a10 10 0 0 1 0 20h-8" fill="none" stroke="#f7f1e8" stroke-width="6" stroke-linecap="round"/>
+              <ellipse cx="52" cy="44" rx="24" ry="7" fill="#5a3a24"/>
+              <path d="M42 30c0-5 4-6 4-10M52 30c0-5 4-6 4-10M62 30c0-5 4-6 4-10" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <strong>6/6 bài hoàn chỉnh</strong>
+          <p>HTML, CSS và JavaScript thuần — không dùng framework.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BÀI 1 ===== -->
+    <section class="lab-section container" id="bai1">
+      <div class="section-head">
+        <span class="section-number">01</span>
+        <div>
+          <h2>Bài 1 – Cửa sổ thông tin sinh viên</h2>
+          <p>Dùng <code>window.open()</code> mở cửa sổ 600 × 400, căn giữa bằng <code>screen.width</code> và <code>screen.height</code>.</p>
+        </div>
+      </div>
+
+      <div class="student-panel">
+        <div class="student-avatar" aria-hidden="true">NA</div>
+        <div class="student-panel-info">
+          <h3>Nguyễn Văn An</h3>
+          <p>MSSV: <strong>PH12345</strong> · Ngành: <strong>Công nghệ thông tin</strong> · Lớp: <strong>WD18301</strong></p>
+          <small>Có thể sửa thông tin mẫu trong file <code>js/student.js</code>.</small>
+        </div>
+        <button type="button" class="btn btn-primary" id="openStudentInfo">
+          Xem thông tin sinh viên
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== BÀI 2 ===== -->
+    <section class="lab-section container" id="bai2">
+      <div class="section-head">
+        <span class="section-number">02</span>
+        <div>
+          <h2>Bài 2 – Đồng hồ countdown khuyến mãi</h2>
+          <p>Đếm ngược tự động mỗi giây bằng <code>setInterval()</code>. Khi về 0 sẽ hiển thị thông báo kết thúc.</p>
+        </div>
+      </div>
+
+      <div class="sale-card" id="saleCard">
+        <span class="sale-eyebrow">Ưu đãi có hạn</span>
+        <h3 class="sale-title">BIG SALE</h3>
+        <p class="sale-sub">Giảm giá đến 40% cho tất cả cà phê rang xay</p>
+
+        <div class="countdown-grid" aria-label="Thời gian khuyến mãi còn lại">
+          <div class="time-box"><strong id="countDays">00</strong><span>Days</span></div>
+          <div class="time-box"><strong id="countHours">00</strong><span>Hours</span></div>
+          <div class="time-box"><strong id="countMinutes">00</strong><span>Minutes</span></div>
+          <div class="time-box"><strong id="countSeconds">00</strong><span>Seconds</span></div>
+        </div>
+
+        <p class="countdown-message hidden" id="countdownMessage">Chương trình đã kết thúc.</p>
+        <button type="button" class="btn btn-light-outline" id="testCountdown">Chạy thử 5 giây</button>
+      </div>
+    </section>
+
+    <!-- ===== BÀI 3 ===== -->
+    <section class="lab-section container" id="bai3">
+      <div class="section-head">
+        <span class="section-number">03</span>
+        <div>
+          <h2>Bài 3 – Hiển thị danh sách sản phẩm</h2>
+          <p>Dữ liệu lấy từ mảng <code>products</code>, mỗi sản phẩm được tạo bằng DOM và có nút thêm vào giỏ hàng.</p>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+      <p class="section-note">Giá được định dạng theo tiền Việt Nam. Đủ chiều rộng sẽ hiển thị 3 sản phẩm trên cùng một hàng.</p>
+    </section>
+
+    <!-- ===== BÀI 4 ===== -->
+    <section class="lab-section container" id="bai4">
+      <div class="section-head">
+        <span class="section-number">04</span>
+        <div>
+          <h2>Bài 4 – Xây dựng giỏ hàng</h2>
+          <p>Thêm, tăng, giảm, xóa sản phẩm và tự động cập nhật thành tiền, tổng tiền ngay khi dữ liệu thay đổi.</p>
+        </div>
+      </div>
+
+      <div class="cart-shell">
+        <div class="cart-toolbar">
+          <h3>Giỏ hàng của bạn</h3>
+          <span class="cart-count" id="cartCount">0 sản phẩm</span>
+        </div>
+
+        <div class="empty-cart" id="cartEmpty">
+          <strong>Giỏ hàng đang trống</strong>
+          <p>Hãy thêm sản phẩm ở Bài 3 để thử các chức năng của giỏ hàng.</p>
+        </div>
+
+        <div class="cart-table-wrap">
+          <table class="cart-table hidden" id="cartTable">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="cartBody"></tbody>
+          </table>
+        </div>
+
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Tổng tiền</span>
+            <strong id="cartTotal">0 VNĐ</strong>
+          </div>
+          <button type="button" class="btn btn-primary" id="checkoutBtn">Thanh toán</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BÀI 5 ===== -->
+    <section class="lab-section container" id="bai5">
+      <div class="section-head">
+        <span class="section-number">05</span>
+        <div>
+          <h2>Bài 5 – Render DOM từ template</h2>
+          <p>Dùng thẻ <code>&lt;template&gt;</code> và <code>cloneNode()</code> để render từ mảng JSON. Thay đổi dữ liệu sẽ tự động cập nhật giao diện.</p>
+        </div>
+      </div>
+
+      <div class="template-toolbar">
+        <p id="templateStatus">Đang chuẩn bị dữ liệu...</p>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-outline" id="btnIncreasePrice">Tăng giá 10%</button>
+          <button type="button" class="btn btn-ghost" id="btnResetPrice">Khôi phục giá</button>
+        </div>
+      </div>
+
+      <div class="template-grid" id="templateList"></div>
+
+      <!-- Mẫu giao diện dùng chung: không viết HTML riêng cho từng sản phẩm -->
+      <template id="productTemplate">
+        <article class="tpl-product">
+          <img class="tpl-image" src="" alt="">
+          <div class="tpl-body">
+            <span class="tpl-tag">Cà phê</span>
+            <h3 class="tpl-name"></h3>
+            <p class="tpl-desc"></p>
+            <div class="tpl-meta">
+              <strong class="tpl-price"></strong>
+              <span class="tpl-stock"></span>
+            </div>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <!-- ===== BÀI 6 ===== -->
+    <section class="lab-section container" id="bai6">
+      <div class="section-head">
+        <span class="section-number">06</span>
+        <div>
+          <h2>Bài 6 – Xây dựng class/model</h2>
+          <p>Chủ đề: <strong>quản lý cửa hàng cà phê</strong>. Các lớp Product, Customer, Cart, Order và CoffeeShop mô phỏng nghiệp vụ bán hàng.</p>
+        </div>
+      </div>
+
+      <div class="model-grid">
+        <article class="model-card">
+          <span class="model-mark">P</span>
+          <h3>Product</h3>
+          <p>Quản lý thông tin sản phẩm, giá bán, tồn kho và kiểm tra còn hàng.</p>
+          <code>getFormattedPrice() · reduceStock()</code>
+        </article>
+        <article class="model-card">
+          <span class="model-mark">C</span>
+          <h3>Customer</h3>
+          <p>Lưu thông tin khách hàng và cập nhật số điện thoại, địa chỉ.</p>
+          <code>updatePhone() · getInfo()</code>
+        </article>
+        <article class="model-card">
+          <span class="model-mark">C</span>
+          <h3>Cart</h3>
+          <p>Thêm, xóa, cập nhật số lượng và tính tổng tiền của giỏ hàng.</p>
+          <code>addProduct() · getSubtotal()</code>
+        </article>
+        <article class="model-card">
+          <span class="model-mark">O</span>
+          <h3>Order</h3>
+          <p>Tạo đơn hàng từ giỏ, xác nhận/hủy đơn và tính doanh thu.</p>
+          <code>confirm() · cancel() · getInfo()</code>
+        </article>
+      </div>
+
+      <div class="model-demo">
+        <div class="model-demo-head">
+          <div>
+            <h3>Chạy thử mô hình</h3>
+            <p>Khởi tạo sản phẩm, khách hàng, giỏ hàng và đơn hàng mẫu. Kết quả cũng được in ra Console (F12).</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="runModelDemo">Chạy demo</button>
+        </div>
+        <div class="model-output" id="modelOutput">
+          <p class="muted">Nhấn “Chạy demo” để xem kết quả mô hình nghiệp vụ.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>LAB 06 · Coffee Lab</strong>
+        <p>Bài thực hành Lập trình cơ sở với JavaScript — DOM, BOM và OOP.</p>
+      </div>
+      <a href="#top">Quay lại đầu trang ↑</a>
+    </div>
+  </footer>
+
+  <!-- Thông báo nổi -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Thứ tự tải: dữ liệu -> model -> từng bài -> khởi tạo -->
+  <script src="js/data.js" defer></script>
+  <script src="js/models.js" defer></script>
+  <script src="js/student.js" defer></script>
+  <script src="js/countdown.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/template.js" defer></script>
+  <script src="js/models-demo.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

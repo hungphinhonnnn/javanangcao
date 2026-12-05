@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LAB 07 - Hiệu ứng và sự kiện JavaScript: hiện/ẩn, countdown, thích sản phẩm, giỏ hàng và UX mua hàng.">
+  <link rel="icon" href="data:,">
+  <title>LAB 07 | Hiệu ứng và sự kiện - Coffee Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path d="M6 12h16v7a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-7Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M22 14h2.4a3.2 3.2 0 0 1 0 6.4H22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M11 8c0-1.4 1-2 1-3.2M16 8c0-1.4 1-2 1-3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Coffee Lab</strong>
+          <small>LAB 07 · Hiệu ứng &amp; sự kiện</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Các bài thực hành">
+        <a href="#bai1">Bài 1</a>
+        <a href="#bai2">Bài 2</a>
+        <a href="#bai3">Bài 3</a>
+        <a href="#bai4">Bài 4</a>
+        <a href="#bai5">Bài 5</a>
+        <a href="#bai6">Bài 6</a>
+      </nav>
+
+      <a class="header-cart" href="#bai4" id="headerCart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 7h15l-1.6 8.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.5L5.2 4.8H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9" cy="20" r="1.3" fill="currentColor"/>
+          <circle cx="17" cy="20" r="1.3" fill="currentColor"/>
+        </svg>
+        <span>Giỏ hàng</span>
+        <strong id="headerCartCount">0</strong>
+      </a>
+    </div>
+  </header>
+
+  <div class="welcome" id="welcomeBanner" aria-hidden="true" role="status">
+    <p>Chào mừng đến với website của chúng tôi</p>
+    <button type="button" class="welcome-close" id="welcomeClose" aria-label="Đóng thông báo">×</button>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">FPT Polytechnic · Lập trình cơ sở với JavaScript</p>
+        <h1>LAB 07<br><span>Hiệu ứng và xử lý sự kiện</span></h1>
+        <p>Hiện thông báo, đếm ngược khuyến mãi, thích sản phẩm và giỏ hàng — toàn bộ bằng JavaScript thuần và DOM.</p>
+      </div>
+    </section>
+
+    <section class="lab-section container reveal" id="bai1">
+      <div class="section-head">
+        <span class="section-number">01</span>
+        <div>
+          <h2>Bài 1 – Hiệu ứng hiện / ẩn</h2>
+          <p>Khối thông báo bắt đầu ẩn. Sau 2 giây tự hiện, sau 5 giây kể từ lúc chạy thì tự ẩn.</p>
+        </div>
+      </div>
+      <div class="note-card">
+        <p>Thanh “Chào mừng đến với website của chúng tôi” nằm phía trên trang. Có thể đóng sớm, hoặc chạy lại để xem đủ 2 giây và 5 giây.</p>
+        <button type="button" class="btn btn-primary" id="replayWelcome">Chạy lại hiệu ứng</button>
+      </div>
+    </section>
+
+    <section class="lab-section container reveal" id="bai2">
+      <div class="section-head">
+        <span class="section-number">02</span>
+        <div>
+          <h2>Bài 2 – Đếm ngược từng giây</h2>
+          <p>Dùng lại countdown của lab 6: <code>setInterval()</code> cập nhật ngày, giờ, phút, giây mỗi giây và dừng khi về 0.</p>
+        </div>
+      </div>
+
+      <div class="sale-banner" id="saleCard">
+        <p class="sale-ribbon">BIG SALE</p>
+        <p class="sale-ends">ENDS IN</p>
+        <div class="countdown-grid" aria-label="Thời gian khuyến mãi còn lại">
+          <div class="time-box"><strong id="countDays">00</strong><span>Days</span></div>
+          <div class="time-box"><strong id="countHours">00</strong><span>Hours</span></div>
+          <div class="time-box"><strong id="countMinutes">00</strong><span>Minutes</span></div>
+          <div class="time-box"><strong id="countSeconds">00</strong><span>Seconds</span></div>
+        </div>
+        <p class="countdown-message hidden" id="countdownMessage">Chương trình đã kết thúc.</p>
+        <button type="button" class="btn btn-light" id="testCountdown">Chạy thử 5 giây</button>
+      </div>
+    </section>
+
+    <section class="lab-section container reveal" id="bai3">
+      <div class="section-head">
+        <span class="section-number">03</span>
+        <div>
+          <h2>Bài 3 – Icon thích</h2>
+          <p>Bấm trái tim trên sản phẩm để đổi màu. Danh sách đã thích được giữ lại khi tải lại trang.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="lab-section container reveal" id="bai4">
+      <div class="section-head">
+        <span class="section-number">04</span>
+        <div>
+          <h2>Bài 4 – Giỏ hàng</h2>
+          <p>Tăng hoặc giảm số lượng thì thành tiền và tổng tiền đổi theo. Bấm Xóa thì sản phẩm bị gỡ khỏi mảng giỏ hàng.</p>
+        </div>
+      </div>
+
+      <div class="order-summary hidden" id="orderSummary"></div>
+
+      <div class="cart-shell">
+        <div class="cart-toolbar">
+          <h3>Giỏ hàng của bạn</h3>
+          <span id="cartCount">0 sản phẩm</span>
+        </div>
+
+        <p class="empty-cart" id="cartEmpty">Giỏ hàng đang trống. Hãy thêm sản phẩm ở Bài 3.</p>
+
+        <div class="cart-table-wrap">
+          <table class="cart-table hidden" id="cartTable">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="cartBody"></tbody>
+          </table>
+        </div>
+
+        <div class="cart-footer">
+          <p class="cart-total">Tổng tiền: <strong id="cartTotal">0đ</strong></p>
+          <button type="button" class="btn btn-checkout" id="checkoutBtn">Thanh toán</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-section container reveal" id="bai5">
+      <div class="section-head">
+        <span class="section-number">05</span>
+        <div>
+          <h2>Bài 5 – Hiệu ứng gợi ý, làm bằng JS và DOM</h2>
+          <p>Các hiệu ứng dưới đây được gắn trực tiếp vào giao diện bán hàng, không dùng thư viện.</p>
+        </div>
+      </div>
+      <ul class="idea-list">
+        <li><strong>Tim nảy khi thích.</strong> Click thêm class <code>is-pop</code>, CSS chạy animation scale rồi gỡ class.</li>
+        <li><strong>Dòng giỏ hàng vừa đổi số lượng sáng lên.</strong> Sau khi cập nhật mảng, dòng đó nhận class <code>is-flash</code>.</li>
+        <li><strong>Toast.</strong> Thêm, xóa và thanh toán tạo một phần tử thông báo, tự xóa sau vài giây.</li>
+        <li><strong>Hiện dần khi cuộn.</strong> <code>IntersectionObserver</code> thêm class <code>is-in</code> cho từng mục bài.</li>
+      </ul>
+    </section>
+
+    <section class="lab-section container reveal" id="bai6">
+      <div class="section-head">
+        <span class="section-number">06</span>
+        <div>
+          <h2>Bài 6 – UX cho luồng mua hàng</h2>
+          <p>Những điểm dưới đây đang chạy trên trang, để thao tác thêm hàng, sửa số lượng và thanh toán rõ ràng hơn.</p>
+        </div>
+      </div>
+      <ul class="idea-list">
+        <li><strong>Badge trên header.</strong> Số lượng trong giỏ cập nhật ngay và bấm vào thì xuống Bài 4.</li>
+        <li><strong>Giới hạn số lượng.</strong> Không giảm dưới 1 (muốn bỏ thì bấm Xóa) và không tăng quá tồn kho.</li>
+        <li><strong>Xác nhận trước khi xóa hoặc thanh toán.</strong> Sau khi thanh toán, trang hiện tóm tắt đơn vừa mua.</li>
+        <li><strong>Nhớ phiên làm việc.</strong> Giỏ hàng và sản phẩm đã thích lưu trong <code>localStorage</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>LAB 07 · Coffee Lab</strong>
+      <p>Hiệu ứng và sự kiện JavaScript — hiện/ẩn, countdown, thích và giỏ hàng.</p>
+    </div>
+  </footer>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/welcome.js" defer></script>
+  <script src="js/countdown.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
