@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LAB 08 - Dark/Light mode, LocalStorage giỏ hàng, Notification API, Form đăng ký với validator.js và chức năng mở rộng.">
+  <link rel="icon" href="data:,">
+  <title>LAB 08 | Thư viện JS &amp; HTML5 API - Coffee Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path d="M6 12h16v7a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-7Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M22 14h2.4a3.2 3.2 0 0 1 0 6.4H22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M11 8c0-1.4 1-2 1-3.2M16 8c0-1.4 1-2 1-3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Coffee Lab</strong>
+          <small>LAB 08 · JS Libraries &amp; HTML5 API</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Các bài thực hành">
+        <a href="#bai1">Bài 1</a>
+        <a href="#bai2">Bài 2 &amp; 3</a>
+        <a href="#bai4">Bài 4</a>
+        <a href="#bai5">Bài 5</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Chuyển giao diện Sáng / Tối">
+          <button type="button" class="theme-btn" id="lightBtn" aria-pressed="true">☀️ Light</button>
+          <button type="button" class="theme-btn" id="darkBtn" aria-pressed="false">🌙 Dark</button>
+        </div>
+
+        <a class="header-cart" href="#bai2" id="headerCart">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 7h15l-1.6 8.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.5L5.2 4.8H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9" cy="20" r="1.3" fill="currentColor"/>
+            <circle cx="17" cy="20" r="1.3" fill="currentColor"/>
+          </svg>
+          <span>Giỏ hàng</span>
+          <strong id="headerCartCount">0</strong>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">FPT Polytechnic · Lập trình cơ sở với JavaScript</p>
+        <h1>LAB 08<br><span>HTML5 API &amp; Thư viện JavaScript</span></h1>
+        <p>Giao diện Dark/Light mode lưu qua <code>localStorage</code>, giỏ hàng bền vững từ Lab 7, thông báo thanh toán bằng Notification API, form đăng ký với <code>validator.js</code> và 3 tính năng nâng cao.</p>
+      </div>
+    </section>
+
+    <!-- BÀI 1 -->
+    <section class="lab-section container reveal" id="bai1">
+      <div class="section-head">
+        <span class="section-number">01</span>
+        <div>
+          <h2>Bài 1 – Giao diện Dark / Light mode</h2>
+          <p>Chuyển đổi chế độ Sáng (<code>body.light</code>) / Tối (<code>body.dark</code>) và lưu trạng thái vào <code>localStorage</code> để giữ nguyên khi tải lại trang.</p>
+        </div>
+      </div>
+
+      <div class="theme-card">
+        <div>
+          <p class="theme-status-label">Chế độ hiện tại: <strong id="themeStatusText">Light Mode</strong></p>
+          <p class="muted-note">Sử dụng hai nút trên thanh điều hướng (<code>#lightBtn</code>, <code>#darkBtn</code>) hoặc thử đổi ngay tại đây — làm mới trang (F5) để kiểm tra lưu trữ.</p>
+        </div>
+        <div class="theme-card-actions">
+          <button type="button" class="btn btn-outline" id="quickToggleTheme">Đổi nhanh Sáng / Tối</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÀI 2 & BÀI 3 (+ BÀI 5 TÍCH HỢP) -->
+    <section class="lab-section container reveal" id="bai2">
+      <div class="section-head">
+        <span class="section-number">02</span>
+        <div>
+          <h2>Bài 2 &amp; Bài 3 – Giỏ hàng LocalStorage &amp; Notification API</h2>
+          <p>Kế thừa giỏ hàng từ Lab 7 lưu vào <code>localStorage</code>. Khi nhấn <strong>Thanh Toán</strong>, hệ thống hiển thị Notification <em>“Chúc mừng bạn đã mua hàng thành công”</em> và xử lý trường hợp chưa được cấp quyền.</p>
+        </div>
+      </div>
+
+      <!-- Bài 5.1: Thanh tìm kiếm & lọc sản phẩm -->
+      <div class="catalog-controls" aria-label="Tìm kiếm và lọc sản phẩm">
+        <div class="control-search">
+          <label for="productSearch" class="sr-only">Tìm kiếm sản phẩm</label>
+          <input type="search" id="productSearch" placeholder="Tìm kiếm sản phẩm (vd: Arabica, Robusta...)">
+        </div>
+        <div class="control-filters">
+          <label for="productFilter" class="sr-only">Lọc sản phẩm</label>
+          <select id="productFilter">
+            <option value="all">Tất cả sản phẩm</option>
+            <option value="liked">Sản phẩm đã thích</option>
+          </select>
+
+          <label for="productSort" class="sr-only">Sắp xếp giá</label>
+          <select id="productSort">
+            <option value="default">Mặc định</option>
+            <option value="price-asc">Giá: Thấp → Cao</option>
+            <option value="price-desc">Giá: Cao → Thấp</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-filter hidden" id="productEmpty">Không tìm thấy sản phẩm phù hợp với bộ lọc.</p>
+
+      <div class="cart-layout" id="bai3">
+        <div class="notification-bar">
+          <div>
+            <strong>Trạng thái Notification API:</strong>
+            <span class="perm-badge" id="notificationStatus">Đang kiểm tra...</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="requestNotificationBtn">Yêu cầu quyền thông báo</button>
+        </div>
+
+        <div class="order-summary hidden" id="orderSummary"></div>
+
+        <div class="cart-shell">
+          <div class="cart-toolbar">
+            <h3>Giỏ hàng của bạn (LocalStorage)</h3>
+            <div class="cart-toolbar-right">
+              <span id="cartCount">0 sản phẩm</span>
+              <button type="button" class="btn-link-danger hidden" id="clearCartBtn">Xóa tất cả</button>
+            </div>
+          </div>
+
+          <p class="empty-cart" id="cartEmpty">Giỏ hàng đang trống. Hãy chọn sản phẩm phía trên để thêm vào giỏ.</p>
+
+          <div class="cart-table-wrap">
+            <table class="cart-table hidden" id="cartTable">
+              <thead>
+                <tr>
+                  <th>Sản phẩm</th>
+                  <th>Đơn giá</th>
+                  <th>Số lượng</th>
+                  <th>Thành tiền</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="cartBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Bài 5.2: Mã giảm giá -->
+          <div class="promo-row">
+            <div class="promo-input-group">
+              <label for="promoInput" class="sr-only">Mã giảm giá</label>
+              <input type="text" id="promoInput" placeholder="Nhập mã giảm giá (COFFEE10 hoặc GIAM20K)">
+              <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn">Áp dụng</button>
+            </div>
+            <p class="promo-status" id="promoStatus"></p>
+          </div>
+
+          <div class="cart-footer">
+            <div class="cart-totals-detail">
+              <p class="cart-sub hidden" id="cartDiscountRow">Giảm giá: <strong id="cartDiscount">0đ</strong></p>
+              <p class="cart-total">Tổng tiền: <strong id="cartTotal">0đ</strong></p>
+            </div>
+            <button type="button" class="btn btn-checkout" id="checkoutBtn">Thanh Toán</button>
+          </div>
+        </div>
+
+        <!-- Bài 5.2: Lịch sử đơn hàng -->
+        <div class="order-history-shell">
+          <div class="cart-toolbar">
+            <h3>Lịch sử đơn hàng đã thanh toán</h3>
+            <button type="button" class="btn-link-danger hidden" id="clearHistoryBtn">Xóa lịch sử</button>
+          </div>
+          <p class="empty-cart" id="historyEmpty">Chưa có đơn hàng nào được thanh toán.</p>
+          <ul class="history-list hidden" id="historyList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÀI 4 -->
+    <section class="lab-section container reveal" id="bai4">
+      <div class="section-head">
+        <span class="section-number">04</span>
+        <div>
+          <h2>Bài 4 – Form đăng ký tài khoản (validator.js)</h2>
+          <p>Kiểm tra Email hợp lệ, Mật khẩu mạnh (tối thiểu 6 ký tự gồm chữ hoa, chữ thường, số, ký tự đặc biệt), Số điện thoại 10 chữ số, Tuổi &ge; 18 và Đồng ý điều khoản bằng thư viện <code>validator.js</code>.</p>
+        </div>
+      </div>
+
+      <div class="register-wrapper">
+        <form class="register-card" id="registerForm" novalidate>
+          <h3 class="register-title">ĐĂNG KÝ TÀI KHOẢN</h3>
+          <hr class="register-divider">
+
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" name="email" placeholder="Nhập email của bạn" autocomplete="email">
+            <p class="field-error" id="errEmail" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Mật khẩu</label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" name="password" placeholder="Nhập mật khẩu" autocomplete="new-password">
+              <button type="button" class="toggle-pass-btn" id="togglePassBtn" aria-label="Hiện/ẩn mật khẩu">Hiện</button>
+            </div>
+            <p class="field-hint">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.</p>
+            <p class="field-error" id="errPassword" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="regPhone">Số điện thoại</label>
+            <input type="tel" id="regPhone" name="phone" placeholder="Nhập số điện thoại" autocomplete="tel">
+            <p class="field-error" id="errPhone" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="regAge">Tuổi</label>
+            <input type="number" id="regAge" name="age" placeholder="Nhập tuổi của bạn" min="1" max="120">
+            <p class="field-error" id="errAge" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group form-check">
+            <label class="checkbox-label">
+              <input type="checkbox" id="regAgree" name="agree">
+              <span>Đồng ý với điều khoản</span>
+            </label>
+            <p class="field-error" id="errAgree" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn-register">ĐĂNG KÝ</button>
+
+          <div class="register-success hidden" id="registerSuccess" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- BÀI 5 -->
+    <section class="lab-section container reveal" id="bai5">
+      <div class="section-head">
+        <span class="section-number">05</span>
+        <div>
+          <h2>Bài 5 – 3 chức năng AI gợi ý &amp; tích hợp cho Coffee Lab</h2>
+          <p>Ba tính năng thực tế được thiết kế phù hợp cho website bán cà phê và đã được cài đặt trực tiếp ở các phần trên.</p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-tag">Chức năng 1</span>
+          <h3>Tìm kiếm, Lọc yêu thích &amp; Sắp xếp giá</h3>
+          <p>Cho phép khách hàng tìm nhanh loại cà phê theo tên, lọc riêng danh sách sản phẩm đã thả tim (<code>localStorage</code>) và sắp xếp theo giá tăng/giảm ở khu vực sản phẩm.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Chức năng 2</span>
+          <h3>Mã giảm giá &amp; Lịch sử đơn hàng</h3>
+          <p>Hỗ trợ nhập voucher (<code>COFFEE10</code> giảm 10%, <code>GIAM20K</code> giảm 20.000đ) trong giỏ hàng và tự động lưu lại lịch sử các đơn đã thanh toán vào <code>localStorage</code>.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Chức năng 3</span>
+          <h3>Xem nhanh chi tiết sản phẩm (Quick View)</h3>
+          <p>Khi bấm nút <strong>Xem nhanh</strong> trên thẻ sản phẩm, một cửa sổ modal mở ra hiển thị nguồn gốc hạt, mức rang, hương vị, số lượng tồn kho và cho phép thêm ngay vào giỏ hàng.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>LAB 08 · Coffee Lab</strong>
+      <p>Dark/Light mode, LocalStorage giỏ hàng, Notification API, validator.js &amp; 3 chức năng nâng cao.</p>
+    </div>
+  </footer>
+
+  <!-- Bài 5.3: Quick View Modal -->
+  <div class="modal-backdrop hidden" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="qvClose" aria-label="Đóng xem nhanh">×</button>
+      <div class="modal-body">
+        <img id="qvImage" src="" alt="">
+        <div class="modal-info">
+          <span class="qv-badge" id="qvOrigin"></span>
+          <h3 id="qvTitle"></h3>
+          <p class="qv-price" id="qvPrice"></p>
+          <p class="qv-desc" id="qvDesc"></p>
+          <ul class="qv-meta">
+            <li><strong>Mức rang:</strong> <span id="qvRoast"></span></li>
+            <li><strong>Hương vị:</strong> <span id="qvNotes"></span></li>
+            <li><strong>Tồn kho:</strong> <span id="qvStock"></span></li>
+          </ul>
+          <button type="button" class="btn btn-add" id="qvAddBtn">Thêm giỏ hàng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/validator.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/register.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
